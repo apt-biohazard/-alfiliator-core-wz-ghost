@@ -20,8 +20,8 @@ for f in src/body/*.html; do
     printf '<meta property="og:site_name" content="ALFILIATOR">\n'
     printf '<meta property="og:title" content="ALFILIATOR // WZ-GHOST — Studio Web, Aplikasi &amp; Keamanan">\n'
     printf '<meta property="og:description" content="Web, aplikasi, keamanan siber, dan otomasi. 50 produk siap dipesan.">\n'
-    printf '<meta property="og:url" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/">\n'
-    printf '<meta property="og:image" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/og.jpg">\n'
+    printf '<meta property="og:url" content="https://apt-biohazard.github.io/-alfiliator-core-wz-ghost/">\n'
+    printf '<meta property="og:image" content="https://apt-biohazard.github.io/-alfiliator-core-wz-ghost/og.jpg">\n'
     printf '<meta name="twitter:card" content="summary_large_image">\n'
     printf '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     printf '<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">\n'
@@ -78,7 +78,7 @@ for f in src/body/*.html; do
       ai.html)
         printf '<script>\n'; cat src/ai.js; printf '\n</script>\n' ;;
     esac
-    printf '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ALFILIATOR","alternateName":"WZ-GHOST","url":"https://yuana448.github.io/-alfiliator-core-wz-ghost/","email":"ptswincwt@gmail.com","telephone":"+6281292442362","areaServed":"ID","sameAs":["https://github.com/yuana448","https://x.com/Leon63921453481","https://www.instagram.com/javanova666/"]}</script>\n'
+    printf '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ALFILIATOR","alternateName":"WZ-GHOST","url":"https://apt-biohazard.github.io/-alfiliator-core-wz-ghost/","email":"ptswincwt@gmail.com","telephone":"+6281292442362","areaServed":"ID","sameAs":["https://github.com/apt-biohazard","https://x.com/Leon63921453481","https://www.instagram.com/javanova666/"]}</script>\n'
     printf '</body></html>\n'
   } > "docs/$n"
 done
@@ -90,14 +90,14 @@ M_EOF
 cat > docs/robots.txt <<'X_EOF'
 User-agent: *
 Allow: /
-Sitemap: https://yuana448.github.io/-alfiliator-core-wz-ghost/sitemap.xml
+Sitemap: https://apt-biohazard.github.io/-alfiliator-core-wz-ghost/sitemap.xml
 X_EOF
 {
   printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   for f in docs/*.html; do
     b=$(basename "$f")
     [ "$b" = "404.html" ] && continue
-    printf '  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/%s</loc><priority>0.8</priority></url>\n' "$b"
+    printf '  <url><loc>https://apt-biohazard.github.io/-alfiliator-core-wz-ghost/%s</loc><priority>0.8</priority></url>\n' "$b"
   done
   printf '</urlset>\n'
 } > docs/sitemap.xml
