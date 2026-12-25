@@ -418,3 +418,10 @@ body:not(.isguest) #ownpanel{display:block}
 body.isguest #ownpanel{display:none}
 
 .blurred{filter:blur(6px);user-select:none}
+
+details.more{position:relative}
+details.more summary{list-style:none;cursor:pointer;padding:0 2px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▾";font-size:9px;opacity:.6}
+details.more[open]{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:8px}
+details.more a{display:block;padding:6px 10px;font-size:12px;white-space:nowrap}

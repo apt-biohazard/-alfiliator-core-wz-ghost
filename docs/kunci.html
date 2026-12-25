@@ -440,6 +440,13 @@ body.isguest #ownpanel{display:none}
 
 .blurred{filter:blur(6px);user-select:none}
 
+details.more{position:relative}
+details.more summary{list-style:none;cursor:pointer;padding:0 2px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▾";font-size:9px;opacity:.6}
+details.more[open]{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:8px}
+details.more a{display:block;padding:6px 10px;font-size:12px;white-space:nowrap}
+
 </style>
 </head><body>
 <!--WZ_ENGINE-->
@@ -1315,6 +1322,29 @@ window.onerror=function(m,s,l){
   document.addEventListener('DOMContentLoaded',apply);
   if(document.readyState!=='loading') apply();
   window.OWNERMODE=function(){return OWNERMODE};
+})();
+
+/* navRapi — 6 menu utama + Lainnya */
+(function(){
+function rapikan(){
+  var a=document.querySelector('a[href="laporan.html"]');
+  if(!a) return;
+  var box=a.parentElement;
+  if(box.querySelector('details.more')) return;
+  if(!box.querySelector('a[href="gudang.html"]')){
+    var g=document.createElement('a');
+    g.href='gudang.html'; g.textContent='Gudang';
+    box.insertBefore(g,a);
+  }
+  var links=[].slice.call(box.children).filter(function(e){return e.tagName==='A'});
+  var extra=links.slice(6);
+  if(extra.length<3) return;
+  var d=document.createElement('details'); d.className='more';
+  var sm=document.createElement('summary'); sm.textContent='Lainnya'; d.appendChild(sm);
+  extra.forEach(function(e){ d.appendChild(e) });
+  box.appendChild(d);
+}
+document.addEventListener('DOMContentLoaded',rapikan);
 })();
 
 </script>

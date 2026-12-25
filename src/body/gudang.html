@@ -1,7 +1,6 @@
 <div class="wrap">
 <h1 class="pageh">GUDANG <em>ALAT</em></h1>
 <p class="sub">50 alat recon, kripto, forensik, dan pembangun perintah. Semua lokal, tanpa kunci, tanpa unggah berkas.</p>
-<div class="row"><button class="btn ghost" onclick="__UJI().then(function(r){document.getElementById('gPanel').hidden=false;document.getElementById('gTitle').textContent='Hasil uji';document.getElementById('gOut').textContent=r})">Uji semua alat</button></div>
 <div id="gGrid" class="ggrid"></div>
 <div id="gPanel" class="panel gpanel" hidden>
   <div class="ph"><span id="gTitle">—</span><button class="btn ghost" id="gClose" style="float:right">Tutup</button></div>
@@ -13,4 +12,7 @@
   <button class="btn ghost" id="gCopy">Salin hasil</button></div>
   <pre class="out mono" id="gOut">—</pre>
 </div>
+<div class="panel"><div class="ph">Periksa</div>
+<div class="note">Jalankan seluruh 50 alat dengan contoh masukan. Butuh jaringan untuk alat cek bocor.</div>
+<button class="btn ghost" id="gUji">Uji semua alat</button></div>
 </div>

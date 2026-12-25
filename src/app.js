@@ -482,3 +482,26 @@ window.onerror=function(m,s,l){
   if(document.readyState!=='loading') apply();
   window.OWNERMODE=function(){return OWNERMODE};
 })();
+
+/* navRapi — 6 menu utama + Lainnya */
+(function(){
+function rapikan(){
+  var a=document.querySelector('a[href="laporan.html"]');
+  if(!a) return;
+  var box=a.parentElement;
+  if(box.querySelector('details.more')) return;
+  if(!box.querySelector('a[href="gudang.html"]')){
+    var g=document.createElement('a');
+    g.href='gudang.html'; g.textContent='Gudang';
+    box.insertBefore(g,a);
+  }
+  var links=[].slice.call(box.children).filter(function(e){return e.tagName==='A'});
+  var extra=links.slice(6);
+  if(extra.length<3) return;
+  var d=document.createElement('details'); d.className='more';
+  var sm=document.createElement('summary'); sm.textContent='Lainnya'; d.appendChild(sm);
+  extra.forEach(function(e){ d.appendChild(e) });
+  box.appendChild(d);
+}
+document.addEventListener('DOMContentLoaded',rapikan);
+})();
