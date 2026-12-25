@@ -1,7 +1,7 @@
 (function(){
 var T=[],G=null,now=null;
 window.__GUDANG=T;
-function A(c,n,f,o,fl){T.push({c:c,n:n,f:f,o:o,fl:!!fl})}
+function A(c,n,d,f,o,fl){T.push({c:c,n:n,d:d,f:f,o:o,fl:!!fl})}
 window.__A=A;
 var TE=new TextEncoder(),TD=new TextDecoder();
 function u8(s){return TE.encode(s)}
@@ -26,6 +26,18 @@ var MR={};Object.keys(MO).forEach(function(k){MR[MO[k]]=k});
 function sh(s,n){return s.replace(/[a-z]/gi,function(c){var b=c<='Z'?65:97;
   return String.fromCharCode((c.charCodeAt(0)-b+n+26)%26+b)})}
 
+var B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function b58e(s){
+  var b=u8(s), d=[0];
+  for(var i=0;i<b.length;i++){
+    var c=b[i];
+    for(var j=0;j<d.length;j++){ c+=d[j]<<8; d[j]=c%58; c=(c/58)|0 }
+    while(c){ d.push(c%58); c=(c/58)|0 }
+  }
+  var o=''; for(var k=d.length-1;k>=0;k--) o+=B58[d[k]];
+  return o
+}
+A('Encode','Base58','teks → base58',b58e);
 A('Encode','Base64','teks → base64',b64e);
 A('Encode','Base64 balik','base64 → teks',b64d);
 A('Encode','Base32','teks → base32',b32e);
@@ -96,6 +108,7 @@ A('Hash','MD5','md5 hex',function(s){return md5(s)});
 A('Hash','SHA-1','sha1 hex',function(s){return dig('SHA-1',s)});
 A('Hash','SHA-256','sha256 hex',function(s){return dig('SHA-256',s)});
 A('Hash','SHA-512','sha512 hex',function(s){return dig('SHA-512',s)});
+A('Hash','SHA-384','sha384 hex',function(s){return dig('SHA-384',s)});
 A('Hash','HMAC-SHA256','kunci hmac',async function(s,k){if(!k)return 'kunci kosong';
   var key=await crypto.subtle.importKey('raw',u8(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   var g=await crypto.subtle.sign('HMAC',key,u8(s));
@@ -201,6 +214,8 @@ A('Teks','Bandingkan baris','nomori baris',function(s){
   return s.split('\n').map(function(l,i){return (i+1).toString().padStart(3,'0')+' | '+l}).join('\n')});
 A('Teks','Hitung kata','kata/huruf/baris',function(s){
   return 'kata '+(s.match(/\S+/g)||[]).length+'\nhuruf '+s.length+'\nbaris '+s.split('\n').length});
+A('Teks','Balik teks','urutan dibalik',function(s){return s.split('').reverse().join('')});
+A('Teks','Rapikan spasi','spasi ganda → satu',function(s){return s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()});
 A('Teks','Ubah besar kecil','BESAR/kecil/Judul',function(s){
   return 'BESAR '+s.toUpperCase()+'\nkecil '+s.toLowerCase()});
 
